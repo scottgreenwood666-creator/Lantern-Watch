@@ -1,1 +1,238 @@
-<h1>The Lantern Watch Society</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Watch Society</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #151410;
+  color: #d8c9ad;
+  font-family: Georgia, serif;
+  text-align: center;
+  min-height: 100vh;
+  padding: 18px;
+}
+
+main {
+  border: 1px solid #796444;
+  max-width: 900px;
+  margin: auto;
+  min-height: 94vh;
+  padding: 40px 24px;
+  background: radial-gradient(
+    ellipse at center,
+    #252119,
+    #151410 80%
+  );
+}
+
+header {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #ad9369;
+}
+
+.symbol {
+  width: 170px;
+  margin: 55px auto 30px;
+}
+
+h1 {
+  font-size: clamp(24px, 5vw, 38px);
+  font-weight: normal;
+  letter-spacing: 7px;
+}
+
+.subtitle {
+  color: #ad9369;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.divider {
+  width: 180px;
+  height: 1px;
+  background: #796444;
+  margin: 30px auto;
+}
+
+.inscription {
+  font-style: italic;
+  line-height: 1.9;
+  color: #b4a58a;
+  max-width: 480px;
+  margin: 35px auto;
+}
+
+.riddle {
+  font-size: 21px;
+  line-height: 1.9;
+  margin: 45px auto;
+}
+
+form {
+  max-width: 420px;
+  margin: 50px auto;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  background: #100f0d;
+  border: 1px solid #796444;
+  padding: 16px;
+  color: #d8c9ad;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  text-align: center;
+}
+
+button {
+  background: transparent;
+  color: #c8af80;
+  border: 1px solid #ad9369;
+  padding: 14px 40px;
+  margin-top: 20px;
+  letter-spacing: 4px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ad9369;
+  color: #151410;
+}
+
+#message {
+  line-height: 1.8;
+  color: #c8af80;
+  margin: 25px auto;
+}
+
+footer {
+  margin-top: 65px;
+  color: #88775b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>THE LANTERN WATCH SOCIETY</header>
+
+<div class="symbol">
+<svg viewBox="0 0 200 200"
+     xmlns="http://www.w3.org/2000/svg"
+     fill="none"
+     stroke="#ad9369"
+     stroke-width="1">
+
+  <circle cx="100" cy="100" r="85"/>
+  <circle cx="100" cy="100" r="74"/>
+  <circle cx="100" cy="100" r="34"/>
+
+  <polygon points="100,15 26,143 174,143"/>
+  <polygon points="100,185 26,57 174,57"/>
+
+  <rect x="58" y="58" width="84" height="84"/>
+
+  <path d="M100 5V195 M5 100H195"/>
+
+  <circle cx="100" cy="100" r="5"
+          fill="#ad9369"/>
+</svg>
+</div>
+
+<div class="subtitle">FRAGMENT I OF V</div>
+
+<h1>THE INQUIRY</h1>
+
+<div class="divider"></div>
+
+<p class="inscription">
+Before you seek that which is hidden,
+consider that which you have chosen not to see.
+</p>
+
+<div class="riddle">
+I am born of light,<br>
+yet dwell in darkness.<br>
+I follow without footsteps,<br>
+and vanish when my creator is gone.<br><br>
+What am I?
+</div>
+
+<form id="inquiry">
+<label for="answer">ENTER YOUR ANSWER</label>
+
+<input id="answer"
+       type="text"
+       autocomplete="off"
+       spellcheck="false"
+       required>
+
+<button type="submit">SUBMIT</button>
+</form>
+
+<div id="message" aria-live="polite"></div>
+
+<footer>
+THE WATCH HAS BEGUN<br><br>
+I &nbsp; · &nbsp; II &nbsp; · &nbsp; III
+&nbsp; · &nbsp; IV &nbsp; · &nbsp; V
+</footer>
+
+</main>
+
+<script>
+document.getElementById("inquiry")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const answer = document
+    .getElementById("answer")
+    .value.trim().toLowerCase();
+
+  const message = document
+    .getElementById("message");
+
+  if (["shadow", "a shadow"].includes(answer)) {
+
+    message.innerHTML =
+      "<h2>THE FIRST FRAGMENT</h2>" +
+      "<p>You have seen what others overlook.</p>" +
+      "<p>Four fragments remain concealed.</p>" +
+      "<p>The lantern casts its light upon " +
+      "all things but itself.</p>";
+
+    document.getElementById("inquiry")
+      .style.display = "none";
+
+  } else {
+
+    message.textContent =
+      "Look again. Not all things are as they appear.";
+
+  }
+});
+</script>
+
+</body>
+</html>
+
